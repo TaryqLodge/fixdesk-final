@@ -1,0 +1,49 @@
+name: fixdesk
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: fixdesk
+      POSTGRES_USER: fixdesk
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in a local ignored .env file}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fixdesk -d fixdesk"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+  backend:
+    image: fixdesk-backend:${FIXDESK_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://fixdesk:${POSTGRES_PASSWORD}@db:5432/fixdesk
+      REPL_ID: ${REPL_ID:-}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://localhost:3000}
+      FIXDESK_EVIDENCE_ENVIRONMENT: Docker local PostgreSQL
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  frontend:
+    image: fixdesk-frontend:${FIXDESK_IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        API_INTERNAL_URL: http://backend:8080
+    environment:
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+volumes:
+  postgres_data:

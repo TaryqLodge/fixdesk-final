@@ -1,0 +1,23 @@
+kind = "api"
+previewPath = "/api"
+title = "API Server"
+version = "1.0.0"
+id = "3B4_FFSkEVBkAeYMFRJ2e"
+
+[[services]]
+localPort = 8080
+name = "API Server"
+paths = ["/api", "/docs", "/health"]
+
+[services.development]
+run = "cd ../.. && uv run --frozen python -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080} --no-access-log"
+
+[services.production]
+build = ["uv", "sync", "--frozen"]
+run = ["sh", "-c", "uv run --frozen python -m uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080} --no-access-log"]
+
+[services.production.health.startup]
+path = "/api/health"
+
+[services.env]
+PORT = "8080"

@@ -1,0 +1,12 @@
+# Fixdesk V2 assignment instructions
+
+- Preserve the user's own midterm prototype, seed generator/SQL, eight seed tests, feedback and assignment documents. The prototype in `artifacts/fixdesk/` is historical, not the active frontend.
+- The current user-approved stack is **Next.js in frontend/, Python FastAPI in backend/, Replit PostgreSQL, Replit Auth, Replit Publish**. This explicitly supersedes Supabase/Vercel/Render requirements in the preserved final kit. Do not reintroduce those dependencies or simulated login.
+- Authentication uses signed Replit OIDC identity verification (signature, issuer, audience, expiry, nonce), PKCE and state. Any verified first-time subject automatically gets a distinct PostgreSQL student profile and server-assigned demo residence/room. Returning subjects retain their existing profile and requests. No email-based identity matching, local passwords, client-selected permissions, manual linking requirement or approval step.
+- Preserve existing assessment accounts, all five identity checks and the two-account isolation requirement. Staff roles/residences can only be assigned by a trusted backend/database operator, never by signup claims or a public role choice. Keep the UI unchanged for this login revision.
+- Students see their own requests, including within the same residence. Staff see only their residence. Out-of-scope IDs are 404. Staff advance one stage exactly. Resolved requests cannot change. Status/history/events share a transaction and row lock.
+- Keep dependencies and cost low. No runtime AI, generated assets, notifications, payment, booking or uploads. Event tracking stays in PostgreSQL.
+- Never commit secrets, fabricate test results, claim unperformed Docker execution, invent peer reviews or publish/tag without the user's action and review.
+- Apply explicit, versioned migrations to development only. Snapshot and commit original-column evidence before altering populated requests. No drop/reseed to simulate a migration. **Never run DDL at app startup or during deployment builds.** Replit Publish handles production schema changes.
+- Tests must use isolated rollback schemas or a separate test database, never seeded application rows. Run `pnpm test` for the combined suite. Maintain Dockerfiles and Compose plus honest local/run evidence.
+- One branch/PR per supplied ticket where repository access allows. Otherwise document exact GitHub commands and pending work. Never tag `final-submission` until live review, video and README are complete.

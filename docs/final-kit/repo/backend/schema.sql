@@ -1,0 +1,7 @@
+-- Portable initial schema, intended for PostgreSQL. SQLite used for local seed verification.
+CREATE TABLE IF NOT EXISTS residences (id INTEGER PRIMARY KEY, name VARCHAR(80) NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS rooms (id INTEGER PRIMARY KEY, residence_id INTEGER NOT NULL REFERENCES residences(id), label VARCHAR(20) NOT NULL, UNIQUE(residence_id,label));
+CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY, residence_id INTEGER NOT NULL REFERENCES residences(id), room_id INTEGER REFERENCES rooms(id), email VARCHAR(120) NOT NULL UNIQUE, role VARCHAR(10) NOT NULL CHECK(role IN ('student','staff')), CHECK((role='student' AND room_id IS NOT NULL) OR (role='staff' AND room_id IS NULL)));
+CREATE TABLE IF NOT EXISTS categories (id INTEGER PRIMARY KEY, name VARCHAR(40) NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS requests (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), category_id INTEGER NOT NULL REFERENCES categories(id), title VARCHAR(80) NOT NULL, description VARCHAR(500) NOT NULL, status VARCHAR(20) NOT NULL CHECK(status IN ('Submitted','In progress','Resolved')), created_at TIMESTAMP NOT NULL);
+CREATE TABLE IF NOT EXISTS status_history (id INTEGER PRIMARY KEY, request_id INTEGER NOT NULL REFERENCES requests(id), changed_by INTEGER NOT NULL REFERENCES users(id), old_status VARCHAR(20), new_status VARCHAR(20) NOT NULL, changed_at TIMESTAMP NOT NULL);

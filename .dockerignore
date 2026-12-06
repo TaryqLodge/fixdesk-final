@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+.git
+.pythonlibs
+**/__pycache__
+**/.next
+.pytest_cache
+.local
+.cache
+attached_assets
+generated-artifacts
+.env
+.env.*
+!.env.example
+**/*.tsbuildinfo

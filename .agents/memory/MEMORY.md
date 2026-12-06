@@ -1,0 +1,3 @@
+- [Fixdesk assignment scope](fixdesk-scope.md) — final upgrade supersedes midterm limits; native Replit providers supersede the archived external-provider kit.
+- [Authentication in embedded previews](auth-preview.md) — the provider restricts iframe account choices; alternate assessment identities need standalone sign-in.
+- [Native authentication browser testing](auth-testing.md) — use the test provider’s canonical issuer; its trailing slash differs from the example environment.

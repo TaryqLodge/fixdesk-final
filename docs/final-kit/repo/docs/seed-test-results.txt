@@ -1,0 +1,13 @@
+test_all_stages (test_seed.SeedTests.test_all_stages) ... ok
+test_balanced_residences (test_seed.SeedTests.test_balanced_residences) ... ok
+test_committed_seed_matches_generator (test_seed.SeedTests.test_committed_seed_matches_generator) ... ok
+test_counts (test_seed.SeedTests.test_counts) ... ok
+test_foreign_keys (test_seed.SeedTests.test_foreign_keys) ... ok
+test_history_matches_status (test_seed.SeedTests.test_history_matches_status) ... ok
+test_history_same_residence (test_seed.SeedTests.test_history_same_residence) ... ok
+test_idempotence (test_seed.SeedTests.test_idempotence) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK

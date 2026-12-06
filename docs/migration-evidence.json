@@ -1,0 +1,26 @@
+{
+  "environment": "Replit development PostgreSQL",
+  "recorded_at": "2026-12-06T15:46:29.813937+00:00",
+  "before": {
+    "count": 100,
+    "sha256": "e456fee5e04527b3b8b30407b0fb8ffb7f6df8662cd89774ca8a78c2049c88e5"
+  },
+  "counts": {
+    "residences": 2,
+    "rooms": 120,
+    "users": 122,
+    "categories": 4,
+    "requests": 100,
+    "status_history": 198
+  },
+  "expectation": "Same count and original-column SHA256; all existing priorities normal; zero nulls",
+  "after": {
+    "count": 100,
+    "sha256": "e456fee5e04527b3b8b30407b0fb8ffb7f6df8662cd89774ca8a78c2049c88e5"
+  },
+  "priorities": {
+    "normal": 100,
+    "nulls": 0
+  },
+  "verified_at": "2026-12-06T15:46:49.826307+00:00"
+}

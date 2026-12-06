@@ -1,0 +1,13 @@
+# Final backlog
+A = agent may implement from specified criteria. H = human setup, approval or real verification required. Each ticket gets its own branch and PR; review actual diffs before merge. Record actual sessions.
+
+| Ticket | Autonomy | Acceptance criteria |
+|---|---|---|
+| 1 — PostgreSQL schema and fixtures | A + H | Initial migration creates six linked tables; use existing seed.py/seed.sql with synthetic rows. Fresh DB has 2 residences, 120 rooms, 122 users, 4 categories, 100 requests (50 each), 198 history rows. Seed rerun changes no counts. Existing eight tests pass; execute on PostgreSQL and document actual counts. |
+| 2 — Authentication and isolation | A + H | Supabase Auth signs in provisioned demo users. FastAPI verifies token signature/issuer/audience/expiry, maps subject UUID to one local user, rejects unknown subjects. 401 no/invalid token; students only own records, staff only their residence. Cross-account IDs yield 404 and no data; students cannot use staff actions. Real two-account checks pending. |
+| 3 — Request API and workflow | A | Create valid request 201 plus initial history; invalid lengths/categories 422; server derives owner/room/status. Scoped staff may advance only next stage; skip/backwards/resolved returns 409. Transaction and row lock or conditional update prevent duplicate/concurrent transitions. Status/history atomic. Tests check access, creation and all transition rules. |
+| 4 — Next.js UI | A + H | Reuse chosen midterm design in Next.js; login, student list, create/confirmation, detail and staff view work at 320px+. Real API only; search/status/category filters, loading/empty/error, sign-out clears user data. Test on physical phone. |
+| 5 — Populated migration and extras | A + H | Record expectations before migration: add NOT NULL priority default normal to 100 existing requests; verify counts, zero nulls, old rows unchanged on PostgreSQL. Settings keyed by residence/category, apply to future requests. Staff analytics use only scoped rows and true history timestamps; CSV excludes resolved and foreign requests. Late flag based on UTC age ≥48h. Test all extras. |
+| 6 — Release | A + H | One test command includes ≥6 API tests, plus seed tests. Fresh clone setup documented. Deploy required stack at public URLs; verify /docs, real sign-in, tenant isolation via screen, direct URL and API, phone workflow. Actual PRs/logs and demo link recorded, no secrets, instructor invited, final-submission tag pushed after final review. |
+
+Status at kit creation: Ticket 1 seed implementation reused; eight SQLite tests rerun successfully. PostgreSQL and remaining tickets not yet verified.

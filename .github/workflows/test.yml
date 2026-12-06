@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: fixdesk
+          POSTGRES_USER: fixdesk
+          POSTGRES_PASSWORD: fixdesk-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fixdesk -d fixdesk"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgresql://fixdesk:fixdesk-ci-only@localhost:5432/fixdesk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v5
+      - run: pnpm install --frozen-lockfile
+      - run: uv sync --frozen
+      - name: Run tests
+        run: pnpm test
+      - name: Typecheck workspace
+        run: pnpm run typecheck
+      - name: Build Next.js frontend
+        run: pnpm --filter @workspace/frontend run build

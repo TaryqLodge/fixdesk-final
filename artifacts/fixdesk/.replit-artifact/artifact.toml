@@ -1,0 +1,23 @@
+kind = "web"
+previewPath = "/"
+title = "Fixdesk"
+description = "Fixdesk V2: Next.js, FastAPI, Replit Auth and PostgreSQL."
+version = "1.0.0"
+id = "artifacts/fixdesk"
+router = "path"
+
+[[services]]
+name = "web"
+paths = ["/"]
+localPort = 25099
+
+[services.development]
+run = "pnpm --filter @workspace/frontend run dev"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/frontend", "run", "build"]
+run = ["pnpm", "--filter", "@workspace/frontend", "run", "start"]
+
+[services.env]
+PORT = "25099"
+BASE_PATH = "/"

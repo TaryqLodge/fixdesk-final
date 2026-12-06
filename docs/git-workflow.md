@@ -23,4 +23,4 @@ Six Issues were created from `docs/backlog.md`:
 
 The new repo's `main` is protected and `.github/workflows/test.yml` runs tests, typecheck and Next.js build on pull requests and pushes to `main`. New-repo run [47685660987](https://github.com/TaryqLodge/fixdesk-final/actions/runs/47685660987) succeeded on initial commit `80a994b` and verified all workflow steps. The old repo's CI result is separate and is not substituted for this run.
 
-No PR or human review has been created in the final repo. The complete code snapshot is already on its `main`; there are no remaining code changes being proposed here. The old repo's PR #7 remains only in the old repo and is not a review of this new repository.
+Final-repo [PR #7](https://github.com/TaryqLodge/fixdesk-final/pull/7) is open with a documentation-only update recording the new repo's CI result. It does not alter app behavior. The PR requires its own passing `test` check and one independent human approval; neither is claimed yet. The old repo's separate [PR #7](https://github.com/TaryqLodge/fix-desk/pull/7) remains in the old repo and is not a review of the final repo.

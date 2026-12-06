@@ -60,8 +60,10 @@ Captured signed-in screenshots for both accounts. Restored the default native is
 
 ## GitHub Actions — 2026-12-06
 
+- Final repo `TaryqLodge/fixdesk-final` run [47685660987](https://github.com/TaryqLodge/fixdesk-final/actions/runs/47685660987) succeeded on the standalone `main` snapshot. The GitHub job reports success for tests, typecheck and Next.js production build.
+- Final-repo PR #7 is a documentation-only update for this evidence. Its own check [47685989619](https://github.com/TaryqLodge/fixdesk-final/actions/runs/47685989619) passed; independent human approval remains pending. The main-branch run above is not presented as the PR's check.
 - The old repo `TaryqLodge/fix-desk` had successful workflow run [47684415223](https://github.com/TaryqLodge/fix-desk/actions/runs/47684415223), which ran the maintained test command, workspace typecheck and Next.js production build.
-- That run is evidence for the old repo's submission branch only. The independent repo `TaryqLodge/fixdesk-final` has the same tested application tree and its own CI workflow; verify its own run before claiming new-repository CI passed.
+- The old repo result is separate; it is not substituted for the final repo's own run.
 
 ## Replit deployment — 2026-12-06
 

@@ -15,8 +15,9 @@ The chosen forest-green midterm design and student → submit → confirmation �
 - Demo video: **PENDING user recording**.
 - Real-provider account walkthrough and live multi-account/physical-phone verification: **PENDING**. A synthetic signed-identity browser isolation journey passed.
 - Final repository: [TaryqLodge/fixdesk-final](https://github.com/TaryqLodge/fixdesk-final). This repository starts from a standalone snapshot and has no commit ancestry to the older [TaryqLodge/fix-desk](https://github.com/TaryqLodge/fix-desk) midterm repo.
-- The six final-repo backlog issues are [#1–#6](https://github.com/TaryqLodge/fixdesk-final/issues); #1 is closed as implemented, and #2–#6 remain open for acceptance/release work. The old repo's PR #7 and issue records remain in that old repo; they are not copied here.
-- `main` is protected: PR required, one approving review, passing `test` check, no force pushes or deletion. `.github/workflows/test.yml` runs tests, typecheck and the Next.js build; the first new-repository CI run is being verified.
+- The final repo's six backlog issues are [#1–#6](https://github.com/TaryqLodge/fixdesk-final/issues); #1 is closed as implemented, and #2–#6 remain open. The older repo's issues and its separate [PR #7](https://github.com/TaryqLodge/fix-desk/pull/7) remain there.
+- Final-repo [PR #7](https://github.com/TaryqLodge/fixdesk-final/pull/7) is a documentation-only update. Its check [47685989619](https://github.com/TaryqLodge/fixdesk-final/actions/runs/47685989619) passed; it remains open for independent human approval.
+- `main` is protected: PR required, one approving review, passing `test` check, no force pushes or deletion. `.github/workflows/test.yml` runs tests, typecheck and the Next.js build; new-repository run [47685660987](https://github.com/TaryqLodge/fixdesk-final/actions/runs/47685660987) passed all workflow steps.
 - Peer review, instructor invitation, deadline/Option 1 confirmation and final tag: **PENDING**.
 
 ## Fresh clone: Replit (recommended)

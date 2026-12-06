@@ -60,9 +60,8 @@ Captured signed-in screenshots for both accounts. Restored the default native is
 
 ## GitHub Actions — 2026-12-06
 
-- PR #7 completed workflow run [47683978077](https://github.com/TaryqLodge/fix-desk/actions/runs/47683978077) with conclusion **success** on commit `233705e810cd151e8fd4e36fbc393377f7c94e30`.
-- The workflow ran the maintained test command, workspace typecheck and Next.js production build.
-- This is automated CI evidence only; the later history updates record the successful run without changing application code. The PR still has no independent human approval and has not been merged.
+- The old repo `TaryqLodge/fix-desk` had successful workflow run [47684415223](https://github.com/TaryqLodge/fix-desk/actions/runs/47684415223), which ran the maintained test command, workspace typecheck and Next.js production build.
+- That run is evidence for the old repo's submission branch only. The independent repo `TaryqLodge/fixdesk-final` has the same tested application tree and its own CI workflow; verify its own run before claiming new-repository CI passed.
 
 ## Replit deployment — 2026-12-06
 
@@ -77,5 +76,5 @@ Captured signed-in screenshots for both accounts. Restored the default native is
 - Phone verification (authentication is not bypassed).
 - Physical-phone usability target and peer review.
 - Verify live `/docs`, production schema, sign-in and two-account isolation with the intended reviewer access.
-- Independent human approval and merge of PR #7.
+- An independent human review for old-repo PR #7 is still pending; that PR is not part of this standalone final repository.
 - Required demo video and final tag.

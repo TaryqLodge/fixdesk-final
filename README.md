@@ -14,8 +14,9 @@ The chosen forest-green midterm design and student → submit → confirmation �
 - API docs: **`/docs`** (redirects to `/api/docs`) on the published host; public in preview now.
 - Demo video: **PENDING user recording**.
 - Real-provider account walkthrough and live multi-account/physical-phone verification: **PENDING**. A synthetic signed-identity browser isolation journey passed.
-- GitHub repository: [TaryqLodge/fix-desk](https://github.com/TaryqLodge/fix-desk). [Submission PR #7](https://github.com/TaryqLodge/fix-desk/pull/7) is open and awaiting its automated check and an independent human approval; it has not been merged. The six backlog issues are [#1–#6](https://github.com/TaryqLodge/fix-desk/issues); #1 is closed as implemented, and #2–#6 remain open for acceptance/release work.
-- `main` is protected: PR required, one approving review, passing `test` check, no force pushes or deletion. GitHub Actions passed on the submission branch; [run 47683978077](https://github.com/TaryqLodge/fix-desk/actions/runs/47683978077) tested commit `233705e`. The evidence update after that run is documentation-only; independent review and merge remain outstanding.
+- Final repository: [TaryqLodge/fixdesk-final](https://github.com/TaryqLodge/fixdesk-final). This repository starts from a standalone snapshot and has no commit ancestry to the older [TaryqLodge/fix-desk](https://github.com/TaryqLodge/fix-desk) midterm repo.
+- The six final-repo backlog issues are [#1–#6](https://github.com/TaryqLodge/fixdesk-final/issues); #1 is closed as implemented, and #2–#6 remain open for acceptance/release work. The old repo's PR #7 and issue records remain in that old repo; they are not copied here.
+- `main` is protected: PR required, one approving review, passing `test` check, no force pushes or deletion. `.github/workflows/test.yml` runs tests, typecheck and the Next.js build; the first new-repository CI run is being verified.
 - Peer review, instructor invitation, deadline/Option 1 confirmation and final tag: **PENDING**.
 
 ## Fresh clone: Replit (recommended)
